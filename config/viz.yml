@@ -1,0 +1,4 @@
+prediction_scored_data: data/processed/churn_predictions.parquet
+customer_lookup: data/interim/customer_dim.parquet
+output_extract: tableau/churn_retention_extract.hyper
+metrics_path: models/metrics.json

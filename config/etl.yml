@@ -1,0 +1,42 @@
+raw_csv: data/raw/Telco-Customer-Churn.csv
+sqlite_db: data/interim/telco.db
+staging_schema:
+  customers:
+    columns:
+      - customer_id
+      - gender
+      - senior_citizen
+      - partner
+      - dependents
+      - paperless_billing
+  subscriptions:
+    columns:
+      - customer_id
+      - contract
+      - payment_method
+      - tenure
+      - monthly_charges
+      - total_charges
+  services:
+    columns:
+      - customer_id
+      - phone_service
+      - multiple_lines
+      - internet_service
+      - online_security
+      - online_backup
+      - device_protection
+      - tech_support
+      - streaming_tv
+      - streaming_movies
+  churn_labels:
+    columns:
+      - customer_id
+      - churn
+feature_view:
+  name: churn_feature_view
+  sql: sql/feature_view.sql
+exports:
+  - table: churn_feature_view
+    format: parquet
+    path: data/processed/churn_features.parquet

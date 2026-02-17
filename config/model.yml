@@ -1,0 +1,84 @@
+random_seed: 42
+feature_data: data/processed/churn_features.parquet
+experiment_dir: models
+label_column: churn
+id_column: customer_id
+numerical_features:
+  - tenure
+  - monthly_charges
+  - total_charges
+  - contract_length_months
+  - payment_risk_score
+  - avg_streaming_flag
+  - engagement_score
+  - charge_per_month
+  - contract_vs_tenure_ratio
+  - digital_adoption_score
+  - support_touchpoints
+  - bundle_depth
+  - paperless_billing_flag
+  - dependents_flag
+  - partner_flag
+  - auto_pay_flag
+  - high_value_customer
+  - is_senior
+  - long_term_loyalty
+  - has_multiline
+  - fiber_flag
+  - dsl_flag
+  - security_gap
+  - entertainment_bundle
+  - support_dependency_score
+  - retention_flag
+  - engagement_delta
+  - paperless_and_auto
+  - senior_streaming
+  - charges_velocity
+  - customer_ltv_estimate
+categorical_features:
+  - gender
+  - internet_service
+  - contract_type
+  - payment_method
+  - multiple_lines
+  - phone_service
+  - online_security
+  - online_backup
+  - device_protection
+  - tech_support
+  - streaming_tv
+  - streaming_movies
+  - tenure_bucket
+  - engagement_segment
+  - usage_profile
+  - payment_risk_bucket
+  - usage_mix
+  - support_contact_need
+modeling:
+  test_size: 0.2
+  validation_size: 0.2
+  target_positive_weight: 1.8
+  target_recall: 0.7
+  scaler: standard
+  logistic_regression:
+    C: 1.0
+    penalty: l2
+  neural_network:
+    hidden_dims: [64, 32]
+    dropout: 0.25
+    lr: 0.0015
+    batch_size: 128
+    epochs: 40
+    class_weight: balanced
+    threshold: 0.36
+metrics:
+  - roc_auc
+  - recall
+  - precision
+  - pr_auc
+  - f1
+plots:
+  roc_curve: reports/figures/roc_curve.png
+  pr_curve: reports/figures/pr_curve.png
+  confusion_matrix: reports/figures/confusion_matrix.png
+  lift_chart: reports/figures/lift_chart.png
